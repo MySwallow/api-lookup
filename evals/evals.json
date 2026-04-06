@@ -1,0 +1,60 @@
+{
+  "skill_name": "api-lookup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我在 swagger.json 里找一下和用户相关的接口",
+      "expected_output": "使用 --search 搜索用户相关接口，列出匹配的接口路径和描述。",
+      "files": [],
+      "expectations": [
+        "使用了 fetch_api.py 的 --search 参数",
+        "搜索关键词包含'用户'",
+        "输出了匹配的接口列表"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我想知道用户接口里有没有手机号相关的字段，swagger 文件在 ./swagger.json",
+      "expected_output": "先搜索用户接口，再用 --field 在匹配接口中搜索手机号字段，展示字段位置和类型。",
+      "files": [],
+      "expectations": [
+        "使用了 --search 和 --field 的组合",
+        "对手机号做了关键词扩展（如 phone, mobile, tel）",
+        "输出了匹配字段的位置（入参/出参）和类型"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "帮我对比一下 /api/user/create 和 /api/user/update 这两个接口有什么字段差异",
+      "expected_output": "使用 --diff 对比两个接口，展示新增、删除、类型变化的字段。",
+      "files": [],
+      "expectations": [
+        "使用了 --diff 参数",
+        "输出了入参差异（如 id 仅 update 有，password 仅 create 有）",
+        "差异标记清晰（= + - ~）"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "后端说更新了 swagger，帮我看看新旧版本有什么变化。旧版在 old-swagger.json，新版在 new-swagger.json",
+      "expected_output": "使用 --compare 对比两个 swagger 文件，输出新增/删除/变更的接口和字段。",
+      "files": [],
+      "expectations": [
+        "使用了 --compare 参数",
+        "输出了新增接口、删除接口、变更接口三个分类",
+        "变更接口展示了具体的字段级差异"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "帮我看看 swagger.json 里所有包含 status 字段的接口有哪些",
+      "expected_output": "使用 --field 全局搜索 status 字段，列出所有包含该字段的接口。",
+      "files": [],
+      "expectations": [
+        "使用了单独的 --field 参数（不带 --search）",
+        "输出了每个匹配接口的路径和字段位置（入参/出参）",
+        "字段类型和描述被展示"
+      ]
+    }
+  ]
+}
